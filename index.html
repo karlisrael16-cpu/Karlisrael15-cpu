@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Isle Cottages-Mbita | Lakeside Stays on Lake Victoria</title>
+<style>
+:root{--bg:#fbf8f1;--surface:#fff;--ink:#1d2b2a;--muted:#5b6b69;--lake:#1f7a9c;--lake-d:#14566f;--green:#2f6b4a;--sand:#e9dcc3;--btn:#1f7a9c;--btn-d:#14566f;--earth:#a8683a;--line:#e5ddcc;--shadow:0 10px 30px rgba(20,60,70,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10191a;--surface:#182526;--ink:#eef3ef;--muted:#9fb3b0;--lake:#4fb0d3;--lake-d:#2d8fb4;--green:#6fcf97;--sand:#2a3a36;--btn:#1f7a9c;--btn-d:#14566f;--earth:#e0a070;--line:#2a3a3a;--shadow:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.eyebrow{color:var(--earth);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+.title{font-size:clamp(1.8rem,4vw,2.6rem);margin:6px 0 10px}
+.lead{color:var(--muted);max-width:620px;margin:0 0 34px}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--btn);color:#fff;padding:12px 22px;border-radius:999px;font-weight:700;font-size:.95rem;font-family:inherit;transition:.2s}
+.btn:hover{background:var(--btn-d);transform:translateY(-1px)}
+.btn.alt{background:#2f6b4a}.btn.ghost{background:transparent;color:var(--lake);border:2px solid var(--lake)}.btn.ghost:hover{background:var(--sand);color:var(--ink)}
+.btn.block{width:100%}
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-weight:700;font-size:1.05rem;line-height:1.1}
+.logo small{display:block;font-family:"Segoe UI",sans-serif;font-weight:500;font-size:.68rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:.92rem;font-weight:600}
+nav a:hover{color:var(--lake)}
+.right{display:flex;align-items:center;gap:8px}
+.cur{display:flex;background:var(--sand);border-radius:999px;padding:3px}
+.cur button{border:0;background:transparent;color:var(--ink);padding:5px 12px;border-radius:999px;font-weight:700;font-size:.8rem;cursor:pointer;font-family:inherit}
+.cur button.on{background:var(--btn);color:#fff}
+.burger{display:none;background:none;border:0;font-size:1.6rem;color:var(--ink);cursor:pointer}
+@media(max-width:900px){.burger{display:block}nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--surface);padding:16px 24px;border-bottom:1px solid var(--line)}nav ul.open{display:flex}.hide-m{display:none}}
+@media(max-width:480px){.nav{gap:8px}.logo{font-size:.88rem}.logo small{display:none}.logo svg{width:32px;height:32px}.btn.hd{padding:9px 12px;font-size:.8rem}.wrap{padding:0 14px}}
+@media print{header,section,footer,#bot,#mOv,.x{display:none!important}.ov{position:static;background:none;display:block}.drawer{height:auto;width:100%;overflow:visible}body{background:#fff}}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:110px 0 60px;color:#fff;overflow:hidden;background:linear-gradient(180deg,#f6c98a 0%,#e9a97a 22%,#3d97b8 52%,#14566f 100%)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,40,50,.55),rgba(8,40,50,.1))}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);max-width:700px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero p{max-width:560px;font-size:1.1rem;margin:16px 0 26px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.badges span{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);padding:5px 12px;border-radius:999px;font-size:.82rem;backdrop-filter:blur(4px)}
+.widget{background:var(--surface);color:var(--ink);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px;align-items:end;max-width:900px}
+@media(max-width:800px){.widget{grid-template-columns:1fr 1fr}.widget .btn{grid-column:1/-1}}
+label{font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:4px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.avail{margin-top:12px;font-weight:600;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5);min-height:1.5em}
+.grid{display:grid;gap:24px}
+.rooms{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.ph{height:200px;position:relative;display:flex;align-items:flex-end;padding:12px;color:#fff;font-size:.75rem}
+.ph b{background:rgba(0,0,0,.4);padding:3px 10px;border-radius:999px;font-weight:500}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.card .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.price{font-family:Georgia,serif;font-size:1.6rem;color:var(--green);font-weight:700}
+.price small{font-family:"Segoe UI",sans-serif;font-size:.8rem;color:var(--muted);font-weight:400}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{background:var(--sand);padding:3px 10px;border-radius:999px;font-size:.76rem}
+.row{display:flex;gap:10px;margin-top:auto}.row .btn{flex:1;padding:10px 12px;text-align:center}
+.amen{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.amen .card{padding:24px;box-shadow:none}.ic{font-size:2rem}
+.band{background:var(--sand)}
+.attr{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.dist{display:inline-block;background:var(--btn);color:#fff;border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:700}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+.stats{display:flex;gap:28px;margin-top:18px}.stats b{display:block;font-size:1.6rem;font-family:Georgia,serif;color:var(--lake)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+@media(max-width:800px){.contact{grid-template-columns:1fr}}
+form.f{display:grid;gap:12px}textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;min-height:100px}
+footer{background:#0f3340;color:#dbe8e6;padding:56px 0 30px}
+footer a:hover{color:#fff;text-decoration:underline}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:30px}
+footer h4{margin:0 0 10px;color:#fff;font-family:Georgia,serif}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:.92rem}
+.soc{display:flex;gap:10px;margin-top:10px}.soc a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.nl{display:flex;gap:6px;margin-top:8px}.nl input{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+.copy{border-top:1px solid rgba(255,255,255,.15);margin-top:34px;padding-top:18px;font-size:.84rem;text-align:center;opacity:.85}
+.ov{position:fixed;inset:0;background:rgba(5,25,30,.6);z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+.ov.show{display:flex}.ov.side{justify-content:flex-end;padding:0;align-items:stretch}
+.modal{background:var(--surface);border-radius:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto;position:relative}
+.drawer{background:var(--surface);width:min(480px,100%);height:100%;overflow:auto;padding:24px 22px calc(24px + env(safe-area-inset-bottom,0px));position:relative}
+.x{position:absolute;top:12px;right:14px;background:var(--sand);color:var(--ink);border:0;width:34px;height:34px;border-radius:50%;font-size:1.1rem;cursor:pointer;z-index:2}
+.mb{padding:22px}
+.sum{background:var(--bg);border:1px dashed var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.sum div{display:flex;justify-content:space-between;padding:3px 0}.sum .t{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:800;font-size:1.1rem}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}
+.tabs button{padding:10px 6px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem}
+.tabs button.on{border-color:var(--lake);background:color-mix(in srgb,var(--lake) 14%,var(--bg))}
+.pm{display:none;gap:10px}.pm.on{display:grid}
+.note{font-size:.82rem;color:var(--muted)}
+.spin{width:44px;height:44px;border:5px solid var(--sand);border-top-color:var(--lake);border-radius:50%;animation:s 1s linear infinite;margin:18px auto}
+@keyframes s{to{transform:rotate(360deg)}}
+.receipt{text-align:center}.ok{width:64px;height:64px;border-radius:50%;background:#2f6b4a;color:#fff;display:grid;place-items:center;font-size:2rem;margin:0 auto 10px}
+#bot{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70}
+#botBtn{background:#2f6b4a;color:#fff;border:0;border-radius:999px;padding:13px 20px;font-weight:700;cursor:pointer;box-shadow:var(--shadow);font-family:inherit;font-size:.92rem}
+#chat{display:none;position:absolute;right:0;bottom:60px;width:min(360px,calc(100vw - 32px));height:min(480px,70vh);background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;flex-direction:column}
+#chat.show{display:flex}
+.ch{background:#2f6b4a;color:#fff;padding:12px 16px;font-weight:700}.ch small{display:block;font-weight:400;opacity:.9}
+#msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:9px 13px;border-radius:14px;font-size:.9rem;white-space:pre-line}
+.m.b{background:var(--sand);align-self:flex-start}.m.u{background:var(--btn);color:#fff;align-self:flex-end}
+.qs{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}.qs button{border:1px solid var(--lake);background:transparent;color:var(--lake);border-radius:999px;padding:4px 10px;font-size:.76rem;cursor:pointer;font-family:inherit}
+.cf{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a href="#home" class="logo" aria-label="The Isle Cottages-Mbita home">
+<svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#1f7a9c"/><circle cx="26" cy="13" r="4" fill="#f6c98a"/><path d="M4 26q4-3 8 0t8 0 8 0 8 0v10a19 19 0 0 1-32 0z" fill="#14566f"/><path d="M11 24l9-9 9 9z" fill="#fff"/><rect x="15" y="24" width="10" height="7" fill="#a8683a"/></svg>
+<span>The Isle Cottages<small>Mbita · Lake Victoria</small></span></a>
+<nav><ul id="menu">
+<li><a href="#home">Home</a></li><li><a href="#rooms">Cottages &amp; Rooms</a></li><li><a href="#amenities">Amenities</a></li><li><a href="#attractions">Local Attractions</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<div class="right"><div class="cur hide-m"><button data-c="KES" class="on">KES</button><button data-c="USD">USD</button></div>
+<a href="#rooms" class="btn hd">Book Your Stay</a><button class="burger" id="burger" aria-label="Menu">☰</button></div>
+</div></header>
+
+<section class="hero" id="home" style="padding-bottom:60px">
+<svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="880" cy="270" r="70" fill="#fde7b0" opacity=".9"/>
+<path d="M0 330q150-40 300 0t300 0 300 0 300 0V700H0z" fill="#2d8fb4" opacity=".6"/>
+<path d="M0 400q150-30 300 0t300 0 300 0 300 0V700H0z" fill="#1f7a9c" opacity=".7"/>
+<path d="M0 330q100-60 220-20t200-30 160 30V340H0z" fill="#2f6b4a" opacity=".8"/>
+<ellipse cx="830" cy="498" rx="160" ry="24" fill="#2f6b4a"/><g transform="translate(760 360)"><path d="M0 70l70-60 70 60z" fill="#a8683a"/><rect x="12" y="70" width="116" height="60" fill="#f4ecd8"/><rect x="58" y="90" width="24" height="40" fill="#7a4a28"/></g>
+<ellipse cx="1053" cy="392" rx="60" ry="12" fill="#2f6b4a"/><g fill="#1f4d36"><path d="M1040 360q-6-120 30-150-4 40 6 60 20-30 50-30-30 20-34 60z"/><rect x="1050" y="300" width="6" height="90"/></g>
+<path d="M0 560q150-30 300 0t300 0 300 0 300 0V700H0z" fill="#14566f"/>
+</svg>
+<div class="wrap">
+<div class="eyebrow" style="color:#fde7b0">Mbita · Near the Rusinga Island bridge</div>
+<h1>Your Peaceful Lakeside Retreat in Mbita.</h1>
+<p>Self-catering luxury, air-conditioned comfort and sweeping Lake Victoria views — book direct and skip the commissions.</p>
+<div class="badges"><span>🍳 Self-catering</span><span>❄️ Air conditioning</span><span>🌅 Lake views</span><span>📶 Free Wi-Fi</span></div>
+<div class="widget">
+<div><label for="wIn">Check-in</label><input type="date" id="wIn"></div>
+<div><label for="wOut">Check-out</label><input type="date" id="wOut"></div>
+<div><label for="wG">Guests</label><select id="wG"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+<div><label for="wC">Currency</label><select id="wC"><option>KES</option><option>USD</option></select></div>
+<button class="btn" id="chk">Check Availability</button></div>
+<div class="avail" id="avail"></div>
+</div></section>
+
+<section id="rooms"><div class="wrap">
+<div class="eyebrow">Cottages &amp; Rooms</div><h2 class="title">Stay right on the water</h2>
+<p class="lead">Nightly rates from $17 – $19 USD (approx. 2,200 – 2,900 KES). Every cottage is self-catering with air conditioning, a private patio and free high-speed Wi-Fi.</p>
+<div class="grid rooms" id="roomGrid"></div>
+</div></section>
+
+<section class="band" id="amenities"><div class="wrap">
+<div class="eyebrow">Amenities &amp; Facilities</div><h2 class="title">Everything for an easy stay</h2>
+<p class="lead">Comfort, nature and service in one lakeside compound.</p>
+<div class="grid amen">
+<div class="card"><div class="ic">🍽️</div><h3>Restaurant &amp; Bar</h3><p>Breakfast and dinner buffets, a lakeside bar and room service whenever you need it.</p></div>
+<div class="card"><div class="ic">🌴</div><h3>Tropical Gardens</h3><p>Landscaped gardens and an outdoor lakeside terrace for sundowners and quiet mornings.</p></div>
+<div class="card"><div class="ic">🚗</div><h3>Free Secure Parking</h3><p>Private, gated parking at no extra cost for guests.</p></div>
+<div class="card"><div class="ic">🛎️</div><h3>24-Hour Front Desk</h3><p>Late arrival? Our team is on hand day and night to help.</p></div>
+<div class="card"><div class="ic">🍳</div><h3>Self-Catering Kitchens</h3><p>Fridge, microwave and oven in every cottage.</p></div>
+<div class="card"><div class="ic">📺</div><h3>Modern Comforts</h3><p>Flat-screen TVs with streaming, hot showers and free high-speed Wi-Fi.</p></div>
+</div></div></section>
+
+<section id="attractions"><div class="wrap">
+<div class="eyebrow">Local Attractions</div><h2 class="title">Explore Mbita &amp; Rusinga</h2>
+<p class="lead">History, wildlife and island life are all within easy reach.</p>
+<div class="grid attr">
+<div class="card"><div class="ph" style="background:linear-gradient(135deg,#1f7a9c,#2f6b4a)"><b>Photo placeholder</b></div><div class="body"><span class="dist">Walking distance</span><h3>Mbita–Rusinga Bridge</h3><p>Stroll to the causeway linking the mainland to Rusinga Island — superb for sunrise photos.</p></div></div>
+<div class="card"><div class="ph" style="background:linear-gradient(135deg,#a8683a,#e9a97a)"><b>Photo placeholder</b></div><div class="body"><span class="dist">~9.2 km</span><h3>Tom Mboya Museum &amp; Mausoleum</h3><p>Honour the life of one of Kenya’s great statesmen at his family homestead on Rusinga.</p></div></div>
+<div class="card"><div class="ph" style="background:linear-gradient(135deg,#2f6b4a,#c9b26b)"><b>Photo placeholder</b></div><div class="body"><span class="dist">~45 km</span><h3>Ruma National Park</h3><p>Home to the rare roan antelope, Rothschild’s giraffe and abundant birdlife.</p></div></div>
+</div></div></section>
+
+<section class="band" id="about"><div class="wrap about">
+<div><div class="eyebrow">About</div><h2 class="title">Calm shores, warm hospitality</h2>
+<p>The Isle Cottages-Mbita is a lakeside retreat beside Lake Victoria, a short walk from the Rusinga Island bridge. We blend earthy comfort with clean, modern amenities so families, couples and business travellers can unwind.</p>
+<p>Booking direct means better rates, flexible service and the money stays with the local team who host you.</p>
+<div class="stats"><div><b>24/7</b>Front desk</div><div><b>3</b>Cottage types</div><div><b>0%</b>Booking fees</div></div></div>
+<div class="card"><div class="ph" style="height:320px;background:linear-gradient(160deg,#f6c98a,#3d97b8 55%,#14566f)"><b>Photo placeholder: lake terrace at sunset</b></div></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<div class="eyebrow">Contact</div><h2 class="title">Plan your stay</h2>
+<div class="contact">
+<div><p>📍 Mbita, Homa Bay County, Kenya (near the Rusinga Island bridge)</p><p>📞 +254 700 000 000</p><p>✉️ stay@theislecottages.co.ke</p><p class="note">Check-in from 2:00 PM · Check-out by 10:00 AM</p></div>
+<form class="f" id="cf"><div><label for="cn">Name</label><input id="cn" required></div><div><label for="ce">Email</label><input id="ce" type="email" required></div><div><label for="cm">Message</label><textarea id="cm" required></textarea></div><button class="btn">Send Message</button><div class="note" id="cfm"></div></form>
+</div></div></section>
+
+<footer><div class="wrap"><div class="fg">
+<div><h4>The Isle Cottages-Mbita</h4><p>Lakeside self-catering stays on Lake Victoria.</p><div class="soc"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">in</a><a href="#" aria-label="X">X</a><a href="#" aria-label="WhatsApp">wa</a></div></div>
+<div><h4>Quick Links</h4><ul><li><a href="#rooms">Cottages &amp; Rooms</a></li><li><a href="#amenities">Amenities</a></li><li><a href="#attractions">Local Attractions</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
+<div><h4>Contact</h4><ul><li>📞 +254 700 000 000</li><li>✉️ stay@theislecottages.co.ke</li><li>📍 Mbita, Kenya</li><li>Also listed on <a href="https://www.booking.com" target="_blank" rel="noopener">Booking.com</a> &amp; <a href="https://www.agoda.com" target="_blank" rel="noopener">Agoda</a> — book direct for the best rate.</li></ul></div>
+<div><h4>Newsletter</h4><p style="margin:0;font-size:.9rem">Offers and lake-life tips.</p><form class="nl" id="nl"><input type="email" placeholder="Your email" required aria-label="Email"><button class="btn alt">Join</button></form><div class="note" id="nlm" style="color:#bfe3d0"></div></div>
+</div><div class="copy">© 2026 The Isle Cottages-Mbita. All rights reserved.</div></div></footer>
+
+<div id="bot"><div id="chat"><div class="ch">🌿 IsleBot<small>24/7 Concierge</small></div><div id="msgs"></div>
+<div class="qs"><button>Room rates</button><button>Availability</button><button>Self-catering</button><button>Check-in</button><button>Things to do</button></div>
+<form class="cf" id="cform"><input id="ci" placeholder="Ask about your stay…" aria-label="Message"><button class="btn" style="padding:8px 16px">Send</button></form></div>
+<button id="botBtn">💬 IsleBot – 24/7 Concierge</button></div>
+
+<div class="ov" id="mOv"><div class="modal"><button class="x" data-close>✕</button><div id="mBody"></div></div></div>
+<div class="ov side" id="dOv"><div class="drawer"><button class="x" data-close>✕</button><div id="dBody"></div></div></div>
+
+<script>
+const R=[
+{id:"lakeview",n:"Lakeview Studio",usd:17,kes:2200,g:2,bed:"1 queen bed",a:"#1f7a9c,#14566f",d:"A bright studio with a private patio facing the water. Ideal for couples."},
+{id:"garden",n:"Garden Cottage",usd:18,kes:2500,g:4,bed:"1 queen + 1 double",a:"#2f6b4a,#6aa57a",d:"A cosy cottage surrounded by tropical gardens, with a full kitchen and sitting area."},
+{id:"family",n:"Family Isle Cottage",usd:19,kes:2900,g:6,bed:"2 bedrooms, sleeps 6",a:"#a8683a,#e9a97a",d:"Our roomiest cottage with two bedrooms, a lakeside patio and a large kitchen for families and groups."}];
+const AM=["❄️ Air conditioning","🍳 Kitchen: fridge, microwave, oven","🌅 Private patio","📺 Flat-screen TV + streaming","📶 Free high-speed Wi-Fi","🚿 Hot shower"];
+let cur="KES",S={room:null,inn:"",out:"",g:2};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=(r,x=1)=>cur==="KES"?"KES "+(r.kes*x).toLocaleString():"$"+(r.usd*x).toLocaleString();
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const nx=v=>{const d=new Date(v+"T12:00:00");d.setDate(d.getDate()+1);return iso(d)};
+const today=new Date(),tm=new Date(Date.now()+864e5);
+const nights=()=>{const n=Math.round((new Date(S.out)-new Date(S.inn))/864e5);return n>0?n:0};
+function init(){const t=iso(today);["wIn","wOut"].forEach(i=>$("#"+i).min=t);
+$("#wIn").value=S.inn=iso(new Date(Date.now()+864e5*7));$("#wOut").value=S.out=iso(new Date(Date.now()+864e5*9));render()}
+function render(){const n=nights();$("#roomGrid").innerHTML=R.map(r=>`<article class="card"><div class="ph" style="background:linear-gradient(135deg,${r.a})"><svg viewBox="0 0 300 200" preserveAspectRatio="none"><path d="M0 140q40-15 75 0t75 0 75 0 75 0v60H0z" fill="#fff" opacity=".2"/><path d="M110 110l40-34 40 34z" fill="#fff" opacity=".5"/><rect x="120" y="110" width="60" height="30" fill="#fff" opacity=".4"/></svg><b>Photo placeholder: ${r.n}</b></div>
+<div class="body"><h3>${r.n}</h3><div class="price">${fmt(r)} <small>/ night${n?` · ${fmt(r,n)} for ${n} night${n>1?"s":""}`:""}</small></div><p style="margin:0;color:var(--muted)">${r.d}</p>
+<div class="tags"><span>👥 Up to ${r.g}</span><span>🛏️ ${r.bed}</span><span>❄️ A/C</span><span>🍳 Self-catering</span></div>
+<div class="row"><button class="btn ghost" onclick="details('${r.id}')">View Details</button><button class="btn" onclick="book('${r.id}')">Book Now</button></div></div></article>`).join("")}
+function setCur(c){cur=c;$$("header .cur button").forEach(b=>b.classList.toggle("on",b.dataset.c===c));$("#wC").value=c;render()}
+$$("header .cur button").forEach(b=>b.onclick=()=>setCur(b.dataset.c));$("#wC").onchange=e=>setCur(e.target.value);
+$("#chk").onclick=()=>{S.inn=$("#wIn").value;S.out=$("#wOut").value;S.g=+$("#wG").value;const n=nights();
+if(!S.inn||!n){$("#avail").textContent="Please choose a check-out date after your check-in.";return}
+const ok=R.filter(r=>r.g>=S.g);$("#avail").textContent=ok.length?`✔ ${ok.length} cottage${ok.length>1?"s":""} available for ${n} night${n>1?"s":""}, ${S.g} guest${S.g>1?"s":""}. Scroll to choose.`:"Sorry, we have no cottage for that group size. Please call us.";
+render();setTimeout(()=>$("#rooms").scrollIntoView({behavior:"smooth"}),700)};
+function openOv(o){$(o).classList.add("show");document.body.style.overflow="hidden"}
+function closeOv(){$$(".ov").forEach(o=>o.classList.remove("show"));document.body.style.overflow=""}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeOv()});
+$$("[data-close]").forEach(b=>b.onclick=closeOv);
+$$(".ov").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)closeOv()}));
+function details(id){const r=R.find(x=>x.id===id);$("#mBody").innerHTML=`<div class="ph" style="height:220px;border-radius:20px 20px 0 0;background:linear-gradient(135deg,${r.a})"><b>Photo gallery placeholder</b></div><div class="mb"><h2>${r.n}</h2><div class="price">${fmt(r)} <small>/ night</small></div><p>${r.d}</p><h3 style="font-size:1.05rem">Room amenities</h3><ul style="padding-left:18px">${AM.map(a=>`<li>${a}</li>`).join("")}</ul><p class="note">Sleeps ${r.g} · ${r.bed}. Free secure parking and 24-hour front desk included.</p><button class="btn block" onclick="closeOv();book('${id}')">Book Now</button></div>`;openOv("#mOv")}
+function book(id){S.room=R.find(x=>x.id===id);S.inn=$("#wIn").value||S.inn;S.out=$("#wOut").value||S.out;S.g=+$("#wG").value;step1();openOv("#dOv")}
+function sumHtml(){const n=nights(),r=S.room,sub=r.usd*n;return `<div class="sum"><div><span>${r.n}</span><span>${fmt(r)} × ${n}</span></div><div><span>Dates</span><span>${S.inn} → ${S.out}</span></div><div><span>Guests</span><span>${S.g}</span></div><div class="t"><span>Total</span><span>${fmt(r,n)}</span></div><div class="note"><span>≈ ${cur==="KES"?"$"+sub:"KES "+(r.kes*n).toLocaleString()}</span><span>No booking fees</span></div></div>`}
+function step1(){const r=S.room;$("#dBody").innerHTML=`<h2>Book ${r.n}</h2><p class="note">Direct booking — no third-party commissions.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label for="dI">Check-in</label><input type="date" id="dI" min="${iso(today)}" value="${S.inn}"></div><div><label for="dO">Check-out</label><input type="date" id="dO" min="${iso(tm)}" value="${S.out}"></div></div>
+<label for="dG" style="margin-top:10px">Guests</label><select id="dG">${Array.from({length:r.g},(_,i)=>`<option ${i+1===Math.min(S.g,r.g)?"selected":""}>${i+1}</option>`).join("")}</select><div class="cur" style="width:max-content;margin:10px 0">${["KES","USD"].map(c=>`<button data-k="${c}" class="${c===cur?"on":""}">${c}</button>`).join("")}</div><div id="sm"></div>
+<label for="gn">Full name</label><input id="gn" placeholder="Jane Doe"><label for="ge" style="margin-top:8px">Email</label><input id="ge" type="email" placeholder="you@email.com">
+<div class="tabs" id="tabs"><button data-p="mpesa" class="on">📱 M-Pesa</button><button data-p="minipay">🪙 MiniPay</button><button data-p="card">💳 Visa / Mastercard</button><button data-p="alt">🏦 PayPal / Bank</button></div>
+<div class="pm on" id="p-mpesa"><label for="ph">M-Pesa phone number</label><input id="ph" placeholder="07XX XXX XXX" inputmode="tel"><div class="note">You’ll get an STK Push prompt on your phone to enter your PIN.</div></div>
+<div class="pm" id="p-minipay"><div class="note">Pay in stablecoin (cUSD/USDT) with your MiniPay wallet. You’ll confirm in the wallet app.</div><label for="wa">Wallet / phone</label><input id="wa" placeholder="0x… or phone number"></div>
+<div class="pm" id="p-card"><label for="cc">Card number</label><input id="cc" placeholder="4242 4242 4242 4242" inputmode="numeric" maxlength="19"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label for="ex">Expiry</label><input id="ex" placeholder="MM/YY" maxlength="5"></div><div><label for="cv">CVC</label><input id="cv" placeholder="123" maxlength="4" inputmode="numeric"></div></div></div>
+<div class="pm" id="p-alt"><select id="alt"><option>PayPal</option><option>Direct Bank Transfer</option></select><div class="note">PayPal: you’ll be redirected to approve. Bank transfer: details are on your confirmation and the booking holds for 24 hours.</div></div>
+<div id="err" style="color:#c0392b;font-size:.85rem;min-height:1.2em;margin-top:8px"></div><button class="btn block" id="pay"></button><p class="note">Demo checkout: no real payment is taken.</p>`;
+let P="mpesa";const upd=()=>{S.inn=$("#dI").value;S.out=$("#dO").value;S.g=+$("#dG").value;$("#sm").innerHTML=nights()?sumHtml():'<div class="sum">Select a valid date range.</div>';$("#pay").textContent="Pay "+(nights()?fmt(S.room,nights()):"")};
+upd();$("#dG").onchange=upd;$("#dO").onchange=upd;$("#dI").onchange=()=>{const m=nx($("#dI").value);$("#dO").min=m;if($("#dO").value<m)$("#dO").value=m;upd()};
+$("#cc").oninput=e=>e.target.value=e.target.value.replace(/\D/g,"").slice(0,16).replace(/(.{4})/g,"$1 ").trim();$("#ex").oninput=e=>{const v=e.target.value.replace(/\D/g,"").slice(0,4);e.target.value=v.length>2?v.slice(0,2)+"/"+v.slice(2):v};
+$$("[data-k]").forEach(b=>b.onclick=()=>{setCur(b.dataset.k);$$("[data-k]").forEach(x=>x.classList.toggle("on",x===b));upd()});
+$$("#tabs button").forEach(b=>b.onclick=()=>{P=b.dataset.p;$$("#tabs button").forEach(x=>x.classList.toggle("on",x===b));$$(".pm").forEach(x=>x.classList.toggle("on",x.id==="p-"+P))});
+$("#pay").onclick=()=>{const e=$("#err");e.textContent="";const nm=$("#gn").value.trim(),em=$("#ge").value.trim();
+if(!nights())return e.textContent="Please choose valid dates.";if(!nm||!/\S+@\S+\.\S+/.test(em))return e.textContent="Enter your name and a valid email.";
+if(P==="mpesa"&&!/^(?:254|0)?[17]\d{8}$/.test($("#ph").value.replace(/\D/g,"")))return e.textContent="Enter a valid M-Pesa number.";
+if(P==="minipay"&&!$("#wa").value.trim())return e.textContent="Enter your MiniPay wallet or phone.";
+if(P==="card"&&($("#cc").value.replace(/\D/g,"").length<13||!/^(0[1-9]|1[0-2])\/\d{2}$/.test($("#ex").value)||$("#cv").value.replace(/\D/g,"").length<3))return e.textContent="Check your card details.";
+const lbl={mpesa:"M-Pesa",minipay:"MiniPay",card:"Visa / Mastercard",alt:$("#alt").value};
+const msg={mpesa:"STK Push sent to your phone. Enter your M-Pesa PIN…",minipay:"Confirm the payment in your MiniPay wallet…",card:"Authorising your card…",alt:"Processing payment…"}[P];
+$("#dBody").innerHTML=`<div class="receipt" style="padding-top:60px"><div class="spin"></div><h3>${msg}</h3></div>`;
+setTimeout(()=>receipt(nm,em,lbl[P]),2600)}}
+function receipt(nm,em,pm){const ref="ISL-"+Math.random().toString(36).slice(2,8).toUpperCase();
+$("#dBody").innerHTML=`<div class="receipt" style="padding-top:30px"><div class="ok">✓</div><h2>Booking confirmed!</h2><p class="note">A confirmation was sent to ${em}.</p></div><div class="sum"><div><span>Reference</span><b>${ref}</b></div><div><span>Guest</span><span>${nm}</span></div>${sumHtml().replace('<div class="sum">','').replace(/<\/div>$/,"")}</div><div class="sum"><div><span>Paid via</span><span>${pm}</span></div><div><span>Check-in</span><span>from 2:00 PM</span></div><div><span>Check-out</span><span>by 10:00 AM</span></div></div><button class="btn block" onclick="window.print()">Print receipt</button><button class="btn ghost block" style="margin-top:8px" onclick="closeOv()">Done</button>`}
+// chatbot
+const KB=[[/rate|price|cost|how much|cheap/,()=>`Our cottages start from $17–$19 per night (about 2,200–2,900 KES): Lakeview Studio $17, Garden Cottage $18, Family Isle Cottage $19. Book direct for no fees!`],
+[/avail|vacan|free room|book/,()=>"Use the date picker at the top and tap “Check Availability”, then press “Book Now” on your cottage. Need help? Call +254 700 000 000."],
+[/kitchen|self|cook|fridge|microwave|oven/,()=>"Every cottage is self-catering with a fridge, microwave and oven. You can also eat at our on-site restaurant (buffets and room service)."],
+[/check.?in|check.?out|arriv|late|policy/,()=>"Check-in is from 2:00 PM and check-out by 10:00 AM. Our front desk is open 24 hours, so late arrivals are welcome."],
+[/wifi|wi-fi|internet|\bair|\bac\b|\btv\b/,()=>"All cottages have air conditioning, free high-speed Wi-Fi and flat-screen TVs with streaming."],
+[/pay|mpesa|m-pesa|card|paypal|minipay/,()=>"We accept M-Pesa, MiniPay, Visa/Mastercard, PayPal and bank transfer at checkout."],
+[/parking|car park|my car|\bcar\b/,()=>"Free secure private parking is included for all guests."],
+[/\bdo\b|\bsee\b|visit|attract|museum|park|bridge|recommend|rusinga|mbita|thing/,()=>"Nearby: Mbita–Rusinga Bridge (walking distance), Tom Mboya Museum (~9.2 km) and Ruma National Park (~45 km). I recommend a sunrise walk to the bridge!"],
+[/\b(hi|hello|hey|habari|jambo)\b/,()=>"Jambo! I’m IsleBot. Ask me about rates, availability, self-catering, check-in or things to do."]];
+function say(t,c){const d=document.createElement("div");d.className="m "+c;d.textContent=t;$("#msgs").append(d);$("#msgs").scrollTop=1e9}
+const H=[];
+async function ask(q){say(q,"u");H.push({role:"user",content:q});const t=document.createElement("div");t.className="m b";t.textContent="IsleBot is typing…";$("#msgs").append(t);$("#msgs").scrollTop=1e9;let r;
+try{const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:H.slice(-12)})});if(!res.ok)throw 0;r=(await res.json()).reply}
+catch(e){const k=KB.find(x=>x[0].test(q.toLowerCase()));r=k?k[1]():"I can help with rates, availability, facilities, check-in and local tips. For anything else, call +254 700 000 000."}
+t.remove();say(r,"b");H.push({role:"assistant",content:r})}
+$("#botBtn").onclick=()=>{$("#chat").classList.toggle("show");if(!$("#msgs").children.length)say("Jambo! 👋 I’m IsleBot, your 24/7 concierge. How can I help?","b")};
+$("#cform").onsubmit=e=>{e.preventDefault();const v=$("#ci").value.trim();if(v){ask(v);$("#ci").value=""}};
+$$(".qs button").forEach(b=>b.onclick=()=>ask(b.textContent));
+// misc
+$("#burger").onclick=()=>$("#menu").classList.toggle("open");$$("#menu a").forEach(a=>a.onclick=()=>$("#menu").classList.remove("open"));
+$("#cf").onsubmit=e=>{e.preventDefault();$("#cfm").textContent="Thanks! We’ll reply within a few hours.";e.target.reset()};
+$("#nl").onsubmit=e=>{e.preventDefault();$("#nlm").textContent="Thanks for subscribing!";e.target.reset()};
+$("#wIn").onchange=e=>{if(!e.target.value)return;const m=nx(e.target.value);$("#wOut").min=m;if($("#wOut").value<m)$("#wOut").value=m};
+init();
+</script>
+</body>
+</html>
